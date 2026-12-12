@@ -1,0 +1,13 @@
+[project]
+name = "zzz-cloudm2m-fix-offline"
+description = "Offline-ready, memory-guarded ComfyUI custom node pack (zzz_cloudm2m_fix) with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/zzz-cloudm2m-fix-offline"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "zzz_cloudm2m_fix (Offline)"
+Icon = ""
