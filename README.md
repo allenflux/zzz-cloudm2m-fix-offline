@@ -1,3 +1,37 @@
+# zzz cloudm2m fix
+
+这是在 ComfyUI 启动时加载的网络兼容扩展。匹配配置规则的下载请求会交给 curl_cffi 处理，使用时可通过启动日志确认扩展是否生效。
+
+[打包说明](PACKAGING.md)　·　[原版说明](#original)
+
+## 使用示例
+
+```mermaid
+flowchart LR
+    A["配置需要匹配的站点"] --> B["启动图形工作流服务"] --> C["检查扩展加载日志"] --> D["读取指定站点素材"]
+    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+```
+
+## 安装与定位
+
+接口参考版本 **1.0.3**　·　**界面或启动扩展**　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
+
+在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+
+```bash
+comfy node install zzz-cloudm2m-fix-offline@1.0.3 --mode local --no-deps --exit-on-fail
+```
+
+<a name="original"></a>
+
+## 原版说明
+
+<details>
+<summary>展开查看原有文档、来源与版本说明</summary>
+
 # zzz-cloudm2m-fix-offline
 
 Offline-ready, memory-guarded ComfyUI custom node pack (`zzz_cloudm2m_fix`) prepared for air-gapped deployments and memory-bounded containers.
@@ -18,3 +52,6 @@ Offline-ready, memory-guarded ComfyUI custom node pack (`zzz_cloudm2m_fix`) prep
 | 配置项（环境变量 / 节点参数） | 说明 | 示例 / 备注 |
 | --- | --- | --- |
 | 镜像预装 `curl_cffi` + `CLOUDM2M_HOSTS` | 离线模式已禁用启动期 `pip install curl_cffi`；如需启用 TLS 代理请预先在镜像安装 `curl_cffi` | 默认目标域名 `cloudm2m.org` |
+
+
+</details>
