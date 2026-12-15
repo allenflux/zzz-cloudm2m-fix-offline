@@ -1,32 +1,49 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="CloudM2M Fix · 为指定站点的素材下载切换请求方式"></h1>
+# CloudM2M Fix
 
-<p align="center"><a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-这是在 ComfyUI 启动时加载的网络兼容扩展。匹配配置规则的下载请求会交给 curl_cffi 处理，使用时可通过启动日志确认扩展是否生效。
+## 简介
 
-## 使用示例
+这是在 ComfyUI 启动时加载的网络兼容扩展。
 
-![配置需要匹配的站点 → 启动图形工作流服务 → 检查扩展加载日志 → 读取指定站点素材](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 通过 `CLOUDM2M_HOSTS` 限定需要适配的下载地址
+- 匹配的 `requests` 和 `urllib` 下载由 `curl_cffi` 处理
+- 启动日志显示适配功能是否已启用
+
+## 示例
+
+<details>
+<summary>为指定站点配置下载方式</summary>
+
+![为指定站点配置下载方式](docs-cn/art/workflow.svg)
+
+</details>
+
+## 使用方法
+
+在启动前配置需要匹配的站点，扩展加载后会将相应下载请求交给 curl_cffi 处理。先看启动日志确认加载状态，再用目标站点的一份素材检查读取结果。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.3**　·　**界面或启动扩展**　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install zzz-cloudm2m-fix-offline@1.0.3 --mode local --no-deps --exit-on-fail
 ```
 
-## 参考资料
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后加载扩展。
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
+
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
